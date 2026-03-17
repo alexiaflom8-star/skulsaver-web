@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skul-Saver | ¡Aprende a ahorrar jugando!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --azul-magico: #3D5AFE;
+            --amarillo-sol: #FFD600;
+            --verde-cesped: #00C853;
+            --naranja-power: #FF6D00;
+            --rojo-divertido: #FF1744;
+            --morado-fiesta: #D500F9;
+            --celeste-nube: #E3F2FD;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--celeste-nube); color: #333; scroll-behavior: smooth; overflow-x: hidden; }
+
+        /* BARRA ARCOÍRIS SUPERIOR */
+        .rainbow-top {
+            height: 8px;
+            width: 100%;
+            background: linear-gradient(to right, var(--rojo-divertido), var(--naranja-power), var(--amarillo-sol), var(--verde-cesped), var(--azul-magico), var(--morado-fiesta));
+            position: fixed;
+            top: 0;
+            z-index: 1100;
+        }
+
+        /* NAVEGACIÓN */
+        nav {
+            background: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 8px; /* Justo debajo de la barra arcoíris */
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-bottom: 3px solid #eee;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f0f2ff;
+            padding: 5px 15px;
+            border-radius: 50px;
+            border: 2px solid var(--azul-magico);
+        }
+        .logo-img { width: 100px; height: 100px; object-fit: contain; }
+        .logo-text { font-weight: 800; font-size: 1.4rem; color: var(--azul-magico); letter-spacing: -1px; }
+
+        .nav-links a { 
+            text-decoration: none; 
+            color: #555; 
+            margin-left: 1rem; 
+            font-weight: 700; 
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+        /* Colores individuales para los links */
+        .link-inicio:hover { background: var(--amarillo-sol); color: white; }
+        .link-funciones:hover { background: var(--verde-cesped); color: white; }
+        .link-soporte:hover { background: var(--azul-magico); color: white; }
+
+        /* HERO SECTION CON BURBUJAS */
+        .hero {
+            height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            background: var(--azul-magico);
+            color: white;
+            padding: 0 20px;
+            margin-top: 60px;
+            overflow: hidden;
+        }
+
+        /* Círculos de colores flotando en el fondo */
+        .bubble { position: absolute; border-radius: 50%; opacity: 0.5; }
+        .b1 { width: 200px; height: 200px; background: var(--amarillo-sol); top: -50px; left: -50px; }
+        .b2 { width: 150px; height: 150px; background: var(--naranja-power); bottom: 20px; right: -30px; }
+        .b3 { width: 100px; height: 100px; background: var(--verde-exito); top: 20%; right: 10%; }
+
+        .hero h1 { font-size: 3.8rem; text-shadow: 5px 5px 0px rgba(0,0,0,0.1); position: relative; z-index: 2; }
+        .hero p { 
+            font-size: 1.4rem; 
+            font-weight: 600; 
+            background: var(--naranja-power); 
+            padding: 10px 25px; 
+            border-radius: 25px; 
+            margin-top: 20px;
+            box-shadow: 0 6px 0px #BF360C;
+            position: relative; z-index: 2;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 4rem 1rem; }
+
+        /* TARJETAS DE BENEFICIOS */
+        .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 4rem; }
+        .benefit-card { background: white; padding: 25px; border-radius: 30px; text-align: center; transition: 0.3s; }
+        .benefit-card:nth-child(1) { border-bottom: 8px solid var(--rojo-divertido); }
+        .benefit-card:nth-child(2) { border-bottom: 8px solid var(--amarillo-sol); }
+        .benefit-card:nth-child(3) { border-bottom: 8px solid var(--verde-cesped); }
+        .benefit-card:hover { transform: scale(1.05); }
+
+        /* PORTALES */
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2.5rem; }
+        .card { background: white; border-radius: 50px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.1); border: 4px solid #fff; }
+        .card-img { width: 100%; height: 300px; object-fit: cover; border-bottom: 8px solid var(--amarillo-sol); }
+        .card-body { padding: 2.5rem; }
+
+        .badge { display: inline-block; padding: 10px 20px; border-radius: 50px; font-weight: 800; color: white; margin-bottom: 1rem; }
+        .badge-student { background: var(--azul-magico); }
+        .badge-vendor { background: var(--verde-cesped); }
+
+        .func-list { list-style: none; margin-top: 1rem; }
+        .func-list li { margin-bottom: 12px; padding-left: 40px; position: relative; font-weight: 600; }
+        .func-list li::before { content: "🚀"; position: absolute; left: 0; }
+
+        /* CONTACTO */
+        .contact-section {
+            background: var(--amarillo-sol);
+            padding: 5rem 2rem;
+            border-radius: 60px;
+            text-align: center;
+            margin: 5rem 0;
+            border: 8px solid white;
+            box-shadow: 0 20px 0px var(--azul-magico);
+        }
+        .email-btn { 
+            display: inline-block; 
+            background: var(--azul-magico); 
+            color: white; 
+            padding: 20px 50px; 
+            border-radius: 100px; 
+            text-decoration: none; 
+            font-weight: 800; 
+            font-size: 1.3rem;
+            box-shadow: 0 8px 0px #1A237E;
+        }
+
+        footer { text-align: center; padding: 4rem; color: #666; font-weight: 700; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .logo-text { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="rainbow-top"></div>
+
+    <nav>
+        <div class="logo-container">
+            <!-- LOGO SUPERIOR IZQUIERDA -->
+            <img src="skul s.png" alt="Logo Skul-Saver" class="logo-img" onerror="this.src='https://img.icons8.com/fluency/96/rocket.png'">
+            <div class="logo-text">SKUL-SAVER</div>
+        </div>
+        <div class="nav-links">
+            <a href="#inicio" class="link-inicio">Inicio</a>
+            <a href="#funciones" class="link-funciones">Poderes</a>
+            <a href="#contacto" class="link-soporte">Ayuda</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero" id="inicio">
+        <div class="bubble b1"></div>
+        <div class="bubble b2"></div>
+        <div class="bubble b3"></div>
+        
+        <h1>¡Tu Dinero bajo<br>Control Mágico!</h1>
+        <p>Aprender a ahorrar es una súper aventura ✨</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- BENEFICIOS COLORIDOS -->
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <span style="font-size: 3rem;">🎁</span>
+                <h4>Gana Premios</h4>
+                <p>¡Ahorra monedas y desbloquea juegos secretos increíbles!</p>
+            </div>
+            <div class="benefit-card">
+                <span style="font-size: 3rem;">🔒</span>
+                <h4>Súper Seguro</h4>
+                <p>Tus ahorros están protegidos por candados digitales muy fuertes.</p>
+            </div>
+            <div class="benefit-card">
+                <span style="font-size: 3rem;">⚡</span>
+                <h4>Muy Rápido</h4>
+                <p>Paga en la tiendita con tu código QR en un abrir y cerrar de ojos.</p>
+            </div>
+        </div>
+
+        <!-- PORTALES -->
+        <section id="funciones">
+            <div class="section-title">
+                <h2>Elige tu Rol en la Escuela</h2>
+            </div>
+
+            <div class="features-grid">
+                <!-- ALUMNO -->
+                <div class="card">
+                    <img src="nino.jpg" class="card-img" alt="Alumno de Primaria">
+                    <div class="card-body">
+                        <span class="badge badge-student">App Alumno</span>
+                        <h3>Mi Alcancía Digital</h3>
+                        <ul class="func-list">
+                            <li>Sobres Mágicos de Gasto.</li>
+                            <li>Juego del Tesoro Escondido.</li>
+                            <li>Escudo de Compras QR.</li>
+                            <li>Cursos y Lecciones.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- VENDEDOR -->
+                <div class="card">
+                    <img src="Cafeteria.png" class="card-img" alt="Tienda Escolar">
+                    <div class="card-body">
+                        <span class="badge badge-vendor">App Vendedor</span>
+                        <h3>Tienda Inteligente</h3>
+                        <ul class="func-list">
+                            <li>Escáner de Códigos QR.</li>
+                            <li>Cuentas Claras Automáticas.</li>
+                            <li>Estadísticas en Tiempo Real.</li>
+                            <li>Escuela para Vendedores.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACTO -->
+        <section class="contact-section" id="contacto">
+            <h2 style="color: var(--azul-magico);">¿Necesitas Ayuda, Campeón? 💡</h2>
+            <p style="margin-bottom: 2rem; font-weight: 700; color: #444;">Dile a tus papás que nos envíen un correo aquí:</p>
+            <a href="mailto:soporte.skulsaver@gmail.com" class="email-btn">soporte.skulsaver@gmail.com</a>
+        </section>
+
+        <footer>
+            &copy; 2026 Skul-Saver Team. <br>
+            ¡Haciendo del ahorro el mejor juego del mundo! 🎈🚀
+        </footer>
+    </div>
+
+</body>
+</html>
